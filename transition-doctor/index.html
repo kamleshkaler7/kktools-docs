@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transition Doctor – Documentation | KK Tools</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; color: #172b4d; line-height: 1.6; }
+  header { border-bottom: 1px solid #dfe1e6; margin-bottom: 24px; padding-bottom: 12px; }
+  header a { color: #0c66e4; text-decoration: none; margin-right: 16px; }
+  h1 { font-size: 28px; margin: 8px 0; }
+  h2 { font-size: 18px; margin-top: 28px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { border: 1px solid #dfe1e6; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f7f8f9; }
+  ul, ol { padding-left: 22px; }
+  a { color: #0c66e4; }
+</style>
+</head>
+<body>
+<header>
+  <a href="./">Transition Doctor – Documentation</a>
+  <a href="privacy.html">Privacy Policy</a>
+</header>
+
+<h1>Transition Doctor</h1>
+<p>Transition Doctor shows, on every Jira issue, which transitions you can use from the current status and why the others are blocked.</p>
+
+<h2>Install</h2>
+<ol>
+  <li>A Jira site admin opens Transition Doctor on the Atlassian Marketplace (or the installation link) and selects <strong>Get app</strong>.</li>
+  <li>Review the permissions and confirm. No further setup is needed.</li>
+</ol>
+
+<h2>Use</h2>
+<ol>
+  <li>Open any issue in a company-managed Jira space (project).</li>
+  <li>Select the <strong>Apps</strong> icon (or ⋯) under the issue title, then <strong>Why can't I move this?</strong></li>
+  <li>The panel lists blocked transitions with their reasons. Select <strong>Show all transitions</strong> to see available ones too, and <strong>Refresh</strong> after you change the issue.</li>
+</ol>
+
+<h2>What it checks</h2>
+<table>
+  <tr><th>Cause</th><th>Example message</th></tr>
+  <tr><td>Missing project permission</td><td>Missing the "Transition issues" permission in this project</td></tr>
+  <tr><td>Only assignee / only reporter</td><td>Only the assignee can do this, and the issue is unassigned</td></tr>
+  <tr><td>Role, group, permission or named-user restriction</td><td>Only these can do it: role Administrators. You're not in that list</td></tr>
+  <tr><td>Hidden from all users</td><td>Hidden from everyone; meant for automation or other apps</td></tr>
+  <tr><td>Previous status, separation of duties, field value, parent/sub-task, approval</td><td>Described in plain words</td></tr>
+  <tr><td>Condition from another app</td><td>A condition from another app applies; ask your Jira admin which app added it</td></tr>
+  <tr><td>Required fields (validators)</td><td>You'll need to fill in: Story Points</td></tr>
+</table>
+
+<h2>Limits</h2>
+<ul>
+  <li>Conditions added by other apps (for example JSU or ScriptRunner) are named but not evaluated; the app can't see inside them.</li>
+  <li>Issue security levels and product access are not yet checked. If no workflow rule explains a block, the panel says these are the likely causes.</li>
+  <li>Team-managed spaces use simplified workflows, so fewer rules appear.</li>
+</ul>
+
+<h2>Permissions the app requests</h2>
+<ul>
+  <li><strong>Read Jira work:</strong> the issue, its transitions and your permissions</li>
+  <li><strong>Read Jira users:</strong> your account and groups</li>
+  <li><strong>Manage Jira configuration:</strong> used read-only, to read workflows, fields and project roles. The app never changes configuration.</li>
+</ul>
+
+<h2>FAQ</h2>
+<p><strong>Does it give users admin rights?</strong> No. The app reads the configuration and shows only the explanation.</p>
+<p><strong>Does it store any data?</strong> No. See the <a href="privacy.html">privacy policy</a>.</p>
+<p><strong>Where do I get help?</strong> Email <a href="mailto:kamleshkaler9@gmail.com">kamleshkaler9@gmail.com</a>. Include the workflow name and a screenshot of the panel.</p>
+</body>
+</html>
