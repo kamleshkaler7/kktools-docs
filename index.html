@@ -3,19 +3,187 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KK Tools – Apps for Jira</title>
+<title>KK Tools India – App Docs</title>
+<meta name="claude:search" content="Documentation, privacy policy and support page for two Jira Cloud apps by KK Tools India: Access Doctor, which explains why a user is blocked by Jira permissions, and Traceability Lite, which shows requirement-to-test coverage. Clean technical docs layout with section links, scope tables and FAQs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; color: #172b4d; line-height: 1.6; }
-  h1 { font-size: 28px; }
-  a { color: #0c66e4; }
+/* VOICE: calm technical documentation, trustworthy, plain
+   IDEA: a precision instrument's manual – a scale with an orange pointer marks each section
+   PICTURE: a readout panel that diagnoses a blocked permission and a coverage gauge
+   COLOUR and TYPE: aluminium ground, black ink, orange pointer; Geist 500/400
+   LAYOUT: header band with readout picture, sticky section links, sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f7f7f8,#1d1f21);--ink:light-dark(#111214,#ecedef);--mute:light-dark(#55585e,#a3a7ad);--line:light-dark(#c9cbcf,#33363a);--or:#ff4f00;--ok:light-dark(#1f7a3a,#5fd08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px;margin-top:1.6em}
+a{color:inherit;text-decoration-color:var(--or);text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+p,li{max-width:70ch}
+code{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<h1>KK Tools</h1>
-<p>Apps for Jira Cloud.</p>
-<h2>Transition Doctor</h2>
-<p>See why a Jira transition is blocked, in plain language, without admin rights.</p>
-<p><a href="transition-doctor/">Documentation</a> · <a href="transition-doctor/privacy.html">Privacy Policy</a></p>
-<p>Contact: <a href="mailto:kamleshkaler9@gmail.com">kamleshkaler9@gmail.com</a></p>
+
+<style>
+.hero{background:#111214;color:#ecedef}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+.hero p{color:#b9bcc1;font-size:17px}
+.vendor{font-weight:500;color:var(--or);margin:0 0 14px}
+.panel{background:#1d1f21;border:1px solid #33363a;border-radius:14px;padding:22px;box-shadow:0 24px 48px rgba(0,0,0,.45)}
+.scale{position:relative;height:34px;margin:6px 0 18px;background:repeating-linear-gradient(90deg,#5a5e64 0 1px,transparent 1px 10%);border-bottom:2px solid #5a5e64}
+.ptr{position:absolute;bottom:-2px;width:3px;height:40px;background:var(--or);left:67%;border-radius:2px;animation:sweep 1.6s ease-out both}
+@keyframes sweep{from{left:0}to{left:67%}}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #33363a;font-size:15px}
+.row b{font-weight:500}.no{color:#ff7a45}.yes{color:#5fd08a}
+.read{font-size:13px;color:#8f949a;margin:0 0 4px}
+.big{font-size:40px;font-weight:700;line-height:1;margin:0}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <p class="vendor">KK Tools India</p>
+      <h1>Jira apps that explain, not just report</h1>
+      <p>Documentation, privacy policy and support for <strong>Access Doctor</strong> and <strong>Traceability Lite</strong>. Both run entirely on Atlassian Forge: your Jira data never leaves Atlassian.</p>
+    </div>
+    <div class="panel" aria-label="Example readouts from the two apps">
+      <p class="read">Traceability Lite · requirements with a test</p>
+      <p class="big">67%</p>
+      <div class="scale"><span class="ptr"></span></div>
+      <p class="read">Access Doctor · why is KKB-1 blocked?</p>
+      <div class="row"><b>Browse project</b><span class="no">Blocked → add to group "kk-dev"</span></div>
+      <div class="row"><b>Comment</b><span class="yes">Allowed</span></div>
+      <div class="row"><b>Edit issue</b><span class="no">Blocked → add to role "Member"</span></div>
+      <p class="read" style="margin-top:12px">Illustrative readout</p>
+    </div>
+  </div>
+</header>
+
+<style>
+nav.links{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.links .scroll{display:flex;gap:6px;max-width:1100px;margin:0 auto;padding:10px max(5vw,16px);overflow-x:auto}
+nav.links a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav.links a:hover,nav.links a:focus-visible{background:var(--card);outline:2px solid var(--or);outline-offset:-2px}
+@media(max-width:900px){nav.links{position:static}}
+</style>
+<nav class="links" aria-label="Sections"><div class="scroll">
+  <a href="#access-doctor">Access Doctor</a>
+  <a href="#traceability-lite">Traceability Lite</a>
+  <a href="#privacy">Privacy policy</a>
+  <a href="#support">Support</a>
+</div></nav>
+
+<style>
+.doc{border-bottom:1px solid var(--line)}
+.doc .lead{font-size:18px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h3{margin-top:0;font-size:17px}
+ol,ul{padding-inline-start:22px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:500;min-height:28px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+</style>
+
+<section id="access-doctor" class="band doc"><div class="wrap">
+  <h2>Access Doctor</h2>
+  <p class="lead">Tells a Jira admin, in plain words, why a person cannot see, edit, move, comment on or be assigned an issue, and which group, role or setting to change.</p>
+  <div class="grid">
+    <div class="card"><h3>Where to find it</h3><ul><li><strong>Jira settings → Apps → Access Doctor</strong> (admins): pick any user and issue.</li><li><strong>Issue ••• menu → Access Doctor</strong>: anyone can check themselves; Jira and project admins can check others.</li></ul></div>
+    <div class="card"><h3>How to use it</h3><ol><li>Pick the user in the picker, or type their email or exact name.</li><li>Enter the issue key, for example <code>ABC-123</code>.</li><li>Select <strong>Diagnose</strong>. Each blocked permission lists the grants in the permission scheme and the least-privileged fix.</li></ol></div>
+    <div class="card"><h3>What it checks</h3><p>12 permissions: browse, create, edit, transition, resolve, assign, assignable, comment, attach, link, log work, delete. Plus deactivated accounts, missing Jira product access and issue security levels.</p></div>
+  </div>
+  <h3>Permissions the app asks for</h3>
+  <table class="stack"><thead><tr><th>Scope</th><th>Why</th></tr></thead><tbody>
+    <tr><td>read:jira-work</td><td>Read the issue and its project</td></tr>
+    <tr><td>read:jira-user</td><td>Read the user, their groups and product access</td></tr>
+    <tr><td>manage:jira-configuration</td><td>Check another user's permissions; read permission schemes and security levels (read only; the app changes nothing)</td></tr>
+    <tr><td>manage:jira-project</td><td>Read project roles and their members (read only)</td></tr>
+  </tbody></table>
+  <h3>FAQ</h3>
+  <details><summary>Does Access Doctor change any settings?</summary><p>No. It only reads configuration and shows suggestions. An admin applies any fix by hand.</p></details>
+  <details><summary>The scheme grants a permission but Jira still blocks it. Why?</summary><p>Usually a group or role change made in the last few minutes (Jira caches membership), a user who has not accepted their invite, or an issue security level. Access Doctor lists these causes when it sees this case.</p></details>
+  <details><summary>Can a normal user check someone else?</summary><p>No. Only Jira admins and project admins can check other people. Everyone can check themselves.</p></details>
+</div></section>
+
+<section id="traceability-lite" class="band doc"><div class="wrap">
+  <h2>Traceability Lite</h2>
+  <p class="lead">Requirement-to-test coverage inside Jira for teams that need audit evidence (for example ASPICE, ISO 26262 or IEC 62304), built from the issue links you already make.</p>
+  <div class="grid">
+    <div class="card"><h3>Set up (once per project)</h3><ol><li><strong>Project settings → Traceability Lite</strong>.</li><li>Choose the requirement issue types and test issue types.</li><li>Optional: limit which link types count, and add a JQL filter.</li><li>Save.</li></ol></div>
+    <div class="card"><h3>Coverage page</h3><p>Project tab <strong>Traceability</strong>: covered % and verified % for the project or one release, untested requirements, coverage by epic, all requirements with their tests, orphan tests, and an audit CSV to copy.</p></div>
+    <div class="card"><h3>Verdicts</h3><ul><li><strong>No test</strong>: no linked test.</li><li><strong>Tested, open</strong>: tests linked, not all in a Done status.</li><li><strong>Verified</strong>: every linked test is Done.</li></ul></div>
+  </div>
+  <h3>Permissions the app asks for</h3>
+  <table class="stack"><thead><tr><th>Scope</th><th>Why</th></tr></thead><tbody>
+    <tr><td>read:jira-work</td><td>Read issues, links, versions and issue types, always as the signed-in user, so Jira permissions and issue security are respected</td></tr>
+    <tr><td>storage:app</td><td>Save each project's settings (issue type names, link type names, optional JQL filter)</td></tr>
+  </tbody></table>
+  <h3>FAQ</h3>
+  <details><summary>Does it work with Xray or Zephyr?</summary><p>Yes, if their tests are Jira issues: select those issue types as test types. Test execution results stored outside Jira issues are not read.</p></details>
+  <details><summary>How many issues can it analyse?</summary><p>Up to 1,000 per type per view by default (5,000 maximum, set in project settings). Choose a release to narrow large projects.</p></details>
+  <details><summary>Where does the CSV go?</summary><p>Nowhere: it is shown on the page for you to copy into your own audit evidence.</p></details>
+</div></section>
+
+<section id="privacy" class="band doc"><div class="wrap">
+  <h2>Privacy policy</h2>
+  <p class="lead">Applies to Access Doctor and Traceability Lite, published by KK Tools India. Effective 9 December 2026.</p>
+  <h3>Where the apps run</h3>
+  <p>Both apps are built on Atlassian Forge and run on Atlassian's infrastructure. They do not call any server outside Atlassian, and KK Tools India has no copy of your data.</p>
+  <h3>What data the apps read</h3>
+  <ul>
+    <li><strong>Access Doctor</strong> reads, at the moment you select Diagnose: the chosen issue's key, summary, status, reporter, assignee and security level; the chosen user's display name, account status, groups and product access; the project's permission scheme, roles and role members.</li>
+    <li><strong>Traceability Lite</strong> reads issue keys, summaries, statuses, issue types, parents, fix versions and issue links in the project you open, using your own Jira permissions.</li>
+  </ul>
+  <h3>What data the apps store</h3>
+  <ul>
+    <li><strong>Access Doctor</strong> stores nothing. Results are shown on screen and discarded.</li>
+    <li><strong>Traceability Lite</strong> stores only each project's settings (issue type names, link type names and an optional JQL filter) in Forge app storage, inside your Atlassian site. It stores no personal data.</li>
+  </ul>
+  <h3>Personal data, sharing and retention</h3>
+  <p>The apps do not store personal data, do not sell or share data, use no tracking or analytics, and set no cookies. Settings stored by Traceability Lite are deleted by Atlassian when the app is uninstalled, according to Forge data retention rules. Atlassian may keep platform logs as described in its own privacy policy.</p>
+  <h3>Your rights and changes</h3>
+  <p>Because KK Tools India holds no personal data, there is nothing for us to export or erase; for data in Jira itself, contact your Jira administrator or Atlassian. If this policy changes, the new version will be published on this page with a new effective date.</p>
+</div></section>
+
+<style>
+.sup{background:#111214;color:#ecedef}
+.sup .card{background:#1d1f21;border-color:#33363a}
+.sup p{color:#b9bcc1}.sup strong{color:#fff}
+.mail{display:inline-flex;align-items:center;gap:10px;margin-top:8px;font-size:18px;font-weight:500}
+.mail button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--or);background:transparent;color:#fff;cursor:pointer}
+.mail button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+</style>
+<section id="support" class="band sup"><div class="wrap">
+  <h2>Support</h2>
+  <div class="grid">
+    <div class="card"><h3>Contact</h3><p>Email KK Tools India support. Please include the app name, your Jira site address, the issue key and what you saw.</p>
+      <div class="mail"><a href="mailto:kamleshkaler9@gmail.com">kamleshkaler9@gmail.com</a><button type="button" id="copy">Copy</button></div></div>
+    <div class="card"><h3>Response time</h3><p>We aim to reply within <strong>2 business days</strong> (India Standard Time, UTC+5:30). Both apps are free and supported on a best-effort basis.</p></div>
+    <div class="card"><h3>Security issues</h3><p>Report a suspected vulnerability by email with the subject "Security". We acknowledge security reports within 2 business days.</p></div>
+  </div>
+  <p style="margin-top:28px;font-size:14px">© 2026 KK Tools India. Atlassian, Jira and Forge are trademarks of Atlassian. These apps are not made by Atlassian.</p>
+</div></section>
+
+<script>
+{
+  const b=document.getElementById('copy');
+  b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('kamleshkaler9@gmail.com');b.textContent='Copied';}
+    catch(e){b.textContent='Select and copy';}
+    setTimeout(()=>{b.textContent='Copy'},1800);
+  });
+}
+</script>
 </body>
 </html>
