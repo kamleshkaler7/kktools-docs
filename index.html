@@ -78,6 +78,7 @@ nav.links a:hover,nav.links a:focus-visible{background:var(--card);outline:2px s
   <a href="#traceability-lite">Traceability Lite</a>
   <a href="#privacy">Privacy policy</a>
   <a href="#terms">Terms of service</a>
+  <a href="#security">Security</a>
   <a href="#support">Support</a>
 </div></nav>
 
@@ -170,6 +171,35 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
   <p>We may update, change or stop offering the apps. If these terms change, the new version will be published on this page with a new effective date. Continued use after a change means you accept the new terms.</p>
   <h3>Contact</h3>
   <p>Questions about these terms: see <a href="#support">Support</a>.</p>
+</div></section>
+
+<section id="security" class="band doc"><div class="wrap">
+  <h2>Security and incident response</h2>
+  <p class="lead">How KK Tools India keeps Access Doctor and Traceability Lite secure, and what we do if something goes wrong. Effective 10 December 2026.</p>
+  <h3>How the apps are built</h3>
+  <ul>
+    <li>Both apps run only on Atlassian Forge. There are no KK Tools India servers, databases or external network calls (no egress).</li>
+    <li>Access to Jira uses the smallest set of Forge scopes each app needs; Traceability Lite reads issues as the signed-in user, so Jira permissions and issue security apply.</li>
+    <li>The apps use no API keys, passwords or personal access tokens, and never ask users for them.</li>
+    <li>Credentials, tokens and personal data are not written to logs. Operational logs stay in Atlassian's Forge platform.</li>
+  </ul>
+  <h3>Development practices</h3>
+  <ul>
+    <li>Multi-factor authentication on the Atlassian developer, source-code and email accounts used to build and publish the apps.</li>
+    <li>Every release is checked with <code>forge lint</code> and <code>npm audit</code>; dependencies with known vulnerabilities are updated before release.</li>
+    <li>Changes are tested on a separate development site before they are deployed to production.</li>
+    <li>Development follows the OWASP Top 10 guidance for common web application risks.</li>
+  </ul>
+  <h3>Reporting a vulnerability</h3>
+  <p>Email <strong>kamleshkaler9@gmail.com</strong> with the subject "Security", the app name and the steps to reproduce. We acknowledge reports within 2 business days and keep you informed until the issue is resolved. Please do not disclose the issue publicly until a fix is available.</p>
+  <h3>Incident response plan</h3>
+  <ol>
+    <li><strong>Detect and triage:</strong> review the report or alert, confirm the issue and rate its severity using CVSS.</li>
+    <li><strong>Contain:</strong> limit the impact straight away, for example by deploying a fix or disabling the affected feature in a new release.</li>
+    <li><strong>Notify:</strong> inform Atlassian and affected customers as set out in Atlassian's Security Incident Notification guide and Marketplace security requirements.</li>
+    <li><strong>Fix and release:</strong> ship the fix within the time frames of the Atlassian Marketplace security bug fix policy for the severity.</li>
+    <li><strong>Review:</strong> record what happened, why, and what changes prevent it from happening again.</li>
+  </ol>
 </div></section>
 
 <style>
