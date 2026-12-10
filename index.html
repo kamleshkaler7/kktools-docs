@@ -51,7 +51,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
     <div>
       <p class="vendor">KK Tools India</p>
       <h1>Jira apps that explain, not just report</h1>
-      <p>Documentation, privacy policy and support for <strong>Transition Doctor</strong>, <strong>Access Doctor</strong> and <strong>Traceability Lite</strong>. All three run entirely on Atlassian Forge: your Jira data never leaves Atlassian.</p>
+      <p>Documentation, privacy policy and support for <strong>Transition Doctor</strong>, <strong>Access Doctor</strong>, <strong>Traceability Lite</strong>, <strong>Config Janitor</strong>, <strong>Stuck Issue Radar</strong> and <strong>DoR / DoD Gate</strong>. All of them run entirely on Atlassian Forge: your Jira data never leaves Atlassian.</p>
     </div>
     <div class="panel" aria-label="Example readouts from the two apps">
       <p class="read">Traceability Lite · requirements with a test</p>
@@ -77,6 +77,9 @@ nav.links a:hover,nav.links a:focus-visible{background:var(--card);outline:2px s
   <a href="transition-doctor/">Transition Doctor</a>
   <a href="#access-doctor">Access Doctor</a>
   <a href="#traceability-lite">Traceability Lite</a>
+  <a href="#config-janitor">Config Janitor</a>
+  <a href="#stuck-issue-radar">Stuck Issue Radar</a>
+  <a href="#dor-dod-gate">DoR / DoD Gate</a>
   <a href="#privacy">Privacy policy</a>
   <a href="#terms">Terms of service</a>
   <a href="#security">Security</a>
@@ -148,30 +151,96 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
   <details><summary>Where does the CSV go?</summary><p>Nowhere: it is shown on the page for you to copy into your own audit evidence.</p></details>
 </div></section>
 
+<section id="config-janitor" class="band doc"><div class="wrap">
+  <h2>Config Janitor</h2>
+  <p class="lead">A health check of your Jira Cloud configuration. It finds unused custom fields, workflows, statuses, screens and screen schemes so admins can clean up safely. It never deletes anything.</p>
+  <div class="grid">
+    <div class="card"><h3>Where to find it</h3><p><strong>Jira settings → Apps → Config Janitor</strong> (Jira admins only). Select <strong>Rescan now</strong> for the first report.</p></div>
+    <div class="card"><h3>What it finds</h3><ul><li>Custom fields not changed for N days (default 365), with no context, on no screen, or with duplicate names</li><li>Workflows not used by any workflow scheme</li><li>Statuses used by no workflow</li><li>Screens and screen schemes not used anywhere</li></ul></div>
+    <div class="card"><h3>How scanning works</h3><p>The scan runs in short steps so it fits Forge time limits on large sites. A scheduled job finishes any unfinished scan and starts a new one when the last report is older than the auto-rescan setting (default 7 days). A health score (0–100) shows the share of items with no finding.</p></div>
+  </div>
+  <h3>Permissions the app asks for</h3>
+  <table class="stack"><thead><tr><th>Scope</th><th>Why</th></tr></thead><tbody>
+    <tr><td>read:jira-work</td><td>Read custom fields and their last-used dates</td></tr>
+    <tr><td>manage:jira-configuration and granular read scopes (workflow, workflow scheme, status, screen, screen scheme, issue type screen scheme, screen tab, field, project, issue type)</td><td>Jira only exposes workflows, statuses, screens and schemes through admin-level APIs. Every call is a read; the app changes nothing.</td></tr>
+    <tr><td>storage:app</td><td>Keep the latest report and the settings inside your Atlassian site</td></tr>
+  </tbody></table>
+  <h3>FAQ</h3>
+  <details><summary>Will it delete fields or workflows?</summary><p>No. It only lists findings. An admin decides what to remove and does it in Jira.</p></details>
+  <details><summary>Why is a field listed under "No usage data"?</summary><p>Jira has no last-used date for some fields (for example fields created before Jira started tracking usage). Review those by hand.</p></details>
+  <details><summary>Is "not on any screen" always safe to delete?</summary><p>No. Fields set by automation, integrations or the API may never appear on a screen. Check before you delete.</p></details>
+</div></section>
+
+<section id="stuck-issue-radar" class="band doc"><div class="wrap">
+  <h2>Stuck Issue Radar</h2>
+  <p class="lead">Finds open Jira issues that quietly stopped moving, shows them per project, and can remind assignees by email through Jira's own notifications.</p>
+  <div class="grid">
+    <div class="card"><h3>Four buckets</h3><ul><li><strong>Stuck</strong>: in the same status for N days (default 7, per-status overrides)</li><li><strong>Untouched</strong>: not done and not updated for N days (default 14)</li><li><strong>Unassigned in progress</strong>: in an In Progress status with no assignee</li><li><strong>Blocked</strong>: flagged and idle for N days (default 3)</li></ul></div>
+    <div class="card"><h3>Where it appears</h3><ul><li><strong>Project sidebar → Stuck Issue Radar</strong>: the lists, read as the viewing user</li><li><strong>Project settings → Stuck Issue Radar</strong>: thresholds and reminders (project admins)</li><li><strong>Dashboard gadget</strong>: the four counts for one project</li></ul></div>
+    <div class="card"><h3>Email reminders</h3><p>Off by default. When a project admin turns them on, a scheduled job emails the assignees of stuck and blocked issues through Jira's notify API, at the chosen interval and up to the chosen maximum per run.</p></div>
+  </div>
+  <h3>Permissions the app asks for</h3>
+  <table class="stack"><thead><tr><th>Scope</th><th>Why</th></tr></thead><tbody>
+    <tr><td>read:jira-work</td><td>Search issues with JQL and read project statuses</td></tr>
+    <tr><td>read:jira-user</td><td>Show assignee names in the lists</td></tr>
+    <tr><td>send:notification:jira</td><td>Send reminder emails to assignees through Jira (only when turned on)</td></tr>
+    <tr><td>storage:app</td><td>Keep each project's settings and the time and counts of the last reminder run</td></tr>
+  </tbody></table>
+  <h3>FAQ</h3>
+  <details><summary>Will people get emails as soon as it is installed?</summary><p>No. Reminders are off until a project admin turns them on in project settings.</p></details>
+  <details><summary>Why is the Blocked bucket empty?</summary><p>It uses Jira's "Flagged" field. Projects without that field skip this bucket.</p></details>
+</div></section>
+
+<section id="dor-dod-gate" class="band doc"><div class="wrap">
+  <h2>DoR / DoD Gate</h2>
+  <p class="lead">Definition of Ready and Definition of Done, enforced by Jira. A project admin sets rules per target status, a workflow validator blocks the transition with a clear list of what is missing, and a Ready check panel shows it before anyone tries.</p>
+  <div class="grid">
+    <div class="card"><h3>Set up</h3><ol><li><strong>Project settings → DoR / DoD Gate</strong>: pick a status (for example In Progress or Done) and set its checks.</li><li>Edit the workflow, open the transition into that status, add the <strong>DoR / DoD Gate</strong> validator and publish.</li></ol></div>
+    <div class="card"><h3>Checks you can set</h3><ul><li>Required fields (any system or custom field)</li><li>Description has at least N words or contains phrases such as "Acceptance criteria"</li><li>Has a parent or epic; has at least one linked issue</li><li>All subtasks done</li></ul><p>Rules can apply to all issue types or to chosen ones.</p></div>
+    <div class="card"><h3>Behaviour</h3><p>If the rules cannot be read or Jira returns an error, the validator lets the transition through and logs the error, so teams are never locked out. It checks the issue as saved before the transition, so fill fields first.</p></div>
+  </div>
+  <h3>Permissions the app asks for</h3>
+  <table class="stack"><thead><tr><th>Scope</th><th>Why</th></tr></thead><tbody>
+    <tr><td>read:jira-work</td><td>Read the issue's fields, subtasks, links and transitions, and the project's statuses and fields</td></tr>
+    <tr><td>storage:app</td><td>Keep each project's rules</td></tr>
+  </tbody></table>
+  <h3>FAQ</h3>
+  <details><summary>Does it change issues?</summary><p>No. It only reads the issue and allows or blocks the transition.</p></details>
+  <details><summary>Values typed on the transition screen are ignored. Why?</summary><p>Jira gives validators the issue as it was saved before the transition. Fill the fields on the issue first; the Ready check panel shows what is needed.</p></details>
+</div></section>
+
 <section id="privacy" class="band doc"><div class="wrap">
   <h2>Privacy policy</h2>
-  <p class="lead">Applies to Access Doctor and Traceability Lite, published by KK Tools India. Effective 9 December 2026. Transition Doctor has its own <a href="transition-doctor/privacy.html">privacy policy</a>.</p>
+  <p class="lead">Applies to Access Doctor, Traceability Lite, Config Janitor, Stuck Issue Radar and DoR / DoD Gate, published by KK Tools India. Effective 10 December 2026. Transition Doctor has its own <a href="transition-doctor/privacy.html">privacy policy</a>.</p>
   <h3>Where the apps run</h3>
-  <p>Both apps are built on Atlassian Forge and run on Atlassian's infrastructure. They do not call any server outside Atlassian, and KK Tools India has no copy of your data.</p>
+  <p>All these apps are built on Atlassian Forge and run on Atlassian's infrastructure. They do not call any server outside Atlassian, and KK Tools India has no copy of your data.</p>
   <h3>What data the apps read</h3>
   <ul>
     <li><strong>Access Doctor</strong> reads, at the moment you select Diagnose: the chosen issue's key, summary, status, reporter, assignee and security level; the chosen user's display name, account status, groups and product access; the project's permission scheme, roles and role members.</li>
     <li><strong>Traceability Lite</strong> reads issue keys, summaries, statuses, issue types, parents, fix versions and issue links in the project you open, using your own Jira permissions.</li>
+    <li><strong>Config Janitor</strong> reads configuration only: custom field names, types, contexts, screens and last-used dates; workflows, workflow schemes, statuses, screens and screen schemes.</li>
+    <li><strong>Stuck Issue Radar</strong> reads issue keys, summaries, statuses, assignees, flags and update dates in the projects where it is used.</li>
+    <li><strong>DoR / DoD Gate</strong> reads the fields, description, parent, links and subtasks of the issue being moved, and the project's statuses and field list.</li>
   </ul>
   <h3>What data the apps store</h3>
   <ul>
     <li><strong>Access Doctor</strong> stores nothing. Results are shown on screen and discarded.</li>
     <li><strong>Traceability Lite</strong> stores only each project's settings (issue type names, link type names and an optional JQL filter) in Forge app storage, inside your Atlassian site. It stores no personal data.</li>
+    <li><strong>Config Janitor</strong> stores its latest report (names and IDs of configuration items such as custom fields, workflows and screens) and its settings in Forge app storage. It stores no personal data.</li>
+    <li><strong>Stuck Issue Radar</strong> stores each project's settings and, for the last reminder run, only the time and the counts. It stores no issue content or personal data.</li>
+    <li><strong>DoR / DoD Gate</strong> stores each project's rules (status names, field IDs, phrases). It stores no personal data.</li>
   </ul>
+  <h3>Emails</h3>
+  <p>Only Stuck Issue Radar sends emails, and only when a project admin turns reminders on. They are sent by Jira's own notification service to the assignee of an issue and contain the issue key, summary and how long it has been idle. KK Tools India never sees these emails.</p>
   <h3>Personal data, sharing and retention</h3>
-  <p>The apps do not store personal data, do not sell or share data, use no tracking or analytics, and set no cookies. Settings stored by Traceability Lite are deleted by Atlassian when the app is uninstalled, according to Forge data retention rules. Atlassian may keep platform logs as described in its own privacy policy.</p>
+  <p>The apps do not store personal data, do not sell or share data, use no tracking or analytics, and set no cookies. Settings and reports stored by the apps are deleted by Atlassian when the app is uninstalled, according to Forge data retention rules. Atlassian may keep platform logs as described in its own privacy policy.</p>
   <h3>Your rights and changes</h3>
   <p>Because KK Tools India holds no personal data, there is nothing for us to export or erase; for data in Jira itself, contact your Jira administrator or Atlassian. If this policy changes, the new version will be published on this page with a new effective date.</p>
 </div></section>
 
 <section id="terms" class="band doc"><div class="wrap">
   <h2>Terms of service</h2>
-  <p class="lead">Applies to Transition Doctor, Access Doctor and Traceability Lite, published by KK Tools India. Effective 10 December 2026.</p>
+  <p class="lead">Applies to Transition Doctor, Access Doctor, Traceability Lite, Config Janitor, Stuck Issue Radar and DoR / DoD Gate, published by KK Tools India. Effective 10 December 2026.</p>
   <h3>Use of the apps</h3>
   <p>The apps are free. You may install and use them on any Atlassian Jira Cloud site you are allowed to administer. Your use of Jira itself stays governed by your agreement with Atlassian.</p>
   <h3>No warranty</h3>
@@ -186,11 +255,11 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
 
 <section id="security" class="band doc"><div class="wrap">
   <h2>Security and incident response</h2>
-  <p class="lead">How KK Tools India keeps Transition Doctor, Access Doctor and Traceability Lite secure, and what we do if something goes wrong. Effective 10 December 2026.</p>
+  <p class="lead">How KK Tools India keeps its Jira apps (Transition Doctor, Access Doctor, Traceability Lite, Config Janitor, Stuck Issue Radar and DoR / DoD Gate) secure, and what we do if something goes wrong. Effective 10 December 2026.</p>
   <h3>How the apps are built</h3>
   <ul>
-    <li>All three apps run only on Atlassian Forge. There are no KK Tools India servers, databases or external network calls (no egress).</li>
-    <li>Access to Jira uses the smallest set of Forge scopes each app needs; Traceability Lite reads issues as the signed-in user, so Jira permissions and issue security apply.</li>
+    <li>All the apps run only on Atlassian Forge. There are no KK Tools India servers, databases or external network calls (no egress).</li>
+    <li>Access to Jira uses the smallest set of Forge scopes each app needs; Traceability Lite, Stuck Issue Radar and DoR / DoD Gate read issues as the signed-in user wherever a user is present, so Jira permissions and issue security apply.</li>
     <li>The apps use no API keys, passwords or personal access tokens, and never ask users for them.</li>
     <li>Credentials, tokens and personal data are not written to logs. Operational logs stay in Atlassian's Forge platform.</li>
   </ul>
@@ -226,7 +295,7 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
   <div class="grid">
     <div class="card"><h3>Contact</h3><p>Email KK Tools India support. Please include the app name, your Jira site address, the issue key and what you saw.</p>
       <div class="mail"><a href="mailto:kamleshkaler9@gmail.com">kamleshkaler9@gmail.com</a><button type="button" id="copy">Copy</button></div></div>
-    <div class="card"><h3>Response time</h3><p>We aim to reply within <strong>2 business days</strong> (India Standard Time, UTC+5:30). Both apps are free and supported on a best-effort basis.</p></div>
+    <div class="card"><h3>Response time</h3><p>We aim to reply within <strong>2 business days</strong> (India Standard Time, UTC+5:30). All apps are free and supported on a best-effort basis.</p></div>
     <div class="card"><h3>Security issues</h3><p>Report a suspected vulnerability by email with the subject "Security". We acknowledge security reports within 2 business days.</p></div>
   </div>
   <p style="margin-top:28px;font-size:14px">© 2026 KK Tools India. Atlassian, Jira and Forge are trademarks of Atlassian. These apps are not made by Atlassian.</p>
