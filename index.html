@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KK Tools India – App Docs</title>
-<meta name="claude:search" content="Documentation, privacy policy and support page for two Jira Cloud apps by KK Tools India: Access Doctor, which explains why a user is blocked by Jira permissions, and Traceability Lite, which shows requirement-to-test coverage. Clean technical docs layout with section links, scope tables and FAQs.">
+<meta name="claude:search" content="Documentation, privacy policy, terms, security and support page for three Jira Cloud apps by KK Tools India: Transition Doctor, which explains blocked workflow transitions, Access Doctor, which explains why a user is blocked by Jira permissions, and Traceability Lite, which shows requirement-to-test coverage. Clean technical docs layout with section links, scope tables and FAQs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -51,7 +51,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
     <div>
       <p class="vendor">KK Tools India</p>
       <h1>Jira apps that explain, not just report</h1>
-      <p>Documentation, privacy policy and support for <strong>Access Doctor</strong> and <strong>Traceability Lite</strong>. Both run entirely on Atlassian Forge: your Jira data never leaves Atlassian.</p>
+      <p>Documentation, privacy policy and support for <strong>Transition Doctor</strong>, <strong>Access Doctor</strong> and <strong>Traceability Lite</strong>. All three run entirely on Atlassian Forge: your Jira data never leaves Atlassian.</p>
     </div>
     <div class="panel" aria-label="Example readouts from the two apps">
       <p class="read">Traceability Lite · requirements with a test</p>
@@ -74,6 +74,7 @@ nav.links a:hover,nav.links a:focus-visible{background:var(--card);outline:2px s
 @media(max-width:900px){nav.links{position:static}}
 </style>
 <nav class="links" aria-label="Sections"><div class="scroll">
+  <a href="transition-doctor/">Transition Doctor</a>
   <a href="#access-doctor">Access Doctor</a>
   <a href="#traceability-lite">Traceability Lite</a>
   <a href="#privacy">Privacy policy</a>
@@ -96,6 +97,16 @@ details{border-bottom:1px solid var(--line);padding:12px 0}
 summary{cursor:pointer;font-weight:500;min-height:28px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
 </style>
+
+<section id="transition-doctor" class="band doc"><div class="wrap">
+  <h2>Transition Doctor</h2>
+  <p class="lead">Shows, on every Jira issue, which transitions you can use from the current status and why the others are blocked.</p>
+  <div class="grid">
+    <div class="card"><h3>Documentation</h3><p>Install, use, what it checks, limits and permissions: <a href="transition-doctor/">Transition Doctor documentation</a>.</p></div>
+    <div class="card"><h3>Privacy</h3><p>Transition Doctor stores no data. Read its <a href="transition-doctor/privacy.html">privacy policy</a>.</p></div>
+    <div class="card"><h3>Works well with</h3><p>Transition Doctor explains workflow blocks; <a href="#access-doctor">Access Doctor</a> explains permission and issue security blocks.</p></div>
+  </div>
+</div></section>
 
 <section id="access-doctor" class="band doc"><div class="wrap">
   <h2>Access Doctor</h2>
@@ -139,7 +150,7 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
 
 <section id="privacy" class="band doc"><div class="wrap">
   <h2>Privacy policy</h2>
-  <p class="lead">Applies to Access Doctor and Traceability Lite, published by KK Tools India. Effective 9 December 2026.</p>
+  <p class="lead">Applies to Access Doctor and Traceability Lite, published by KK Tools India. Effective 9 December 2026. Transition Doctor has its own <a href="transition-doctor/privacy.html">privacy policy</a>.</p>
   <h3>Where the apps run</h3>
   <p>Both apps are built on Atlassian Forge and run on Atlassian's infrastructure. They do not call any server outside Atlassian, and KK Tools India has no copy of your data.</p>
   <h3>What data the apps read</h3>
@@ -160,7 +171,7 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
 
 <section id="terms" class="band doc"><div class="wrap">
   <h2>Terms of service</h2>
-  <p class="lead">Applies to Access Doctor and Traceability Lite, published by KK Tools India. Effective 9 December 2026.</p>
+  <p class="lead">Applies to Transition Doctor, Access Doctor and Traceability Lite, published by KK Tools India. Effective 10 December 2026.</p>
   <h3>Use of the apps</h3>
   <p>The apps are free. You may install and use them on any Atlassian Jira Cloud site you are allowed to administer. Your use of Jira itself stays governed by your agreement with Atlassian.</p>
   <h3>No warranty</h3>
@@ -175,10 +186,10 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
 
 <section id="security" class="band doc"><div class="wrap">
   <h2>Security and incident response</h2>
-  <p class="lead">How KK Tools India keeps Access Doctor and Traceability Lite secure, and what we do if something goes wrong. Effective 10 December 2026.</p>
+  <p class="lead">How KK Tools India keeps Transition Doctor, Access Doctor and Traceability Lite secure, and what we do if something goes wrong. Effective 10 December 2026.</p>
   <h3>How the apps are built</h3>
   <ul>
-    <li>Both apps run only on Atlassian Forge. There are no KK Tools India servers, databases or external network calls (no egress).</li>
+    <li>All three apps run only on Atlassian Forge. There are no KK Tools India servers, databases or external network calls (no egress).</li>
     <li>Access to Jira uses the smallest set of Forge scopes each app needs; Traceability Lite reads issues as the signed-in user, so Jira permissions and issue security apply.</li>
     <li>The apps use no API keys, passwords or personal access tokens, and never ask users for them.</li>
     <li>Credentials, tokens and personal data are not written to logs. Operational logs stay in Atlassian's Forge platform.</li>
