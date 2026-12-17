@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KK Tools India – App Docs</title>
-<meta name="claude:search" content="Documentation, privacy policy, terms, security and support page for three Jira Cloud apps by KK Tools India: Transition Doctor, which explains blocked workflow transitions, Access Doctor, which explains why a user is blocked by Jira permissions, and Traceability Lite, which shows requirement-to-test coverage. Clean technical docs layout with section links, scope tables and FAQs.">
+<meta name="claude:search" content="Documentation, privacy policy, terms, security and support page for the Jira and Confluence Cloud apps by KK Tools India, including Transition Doctor, Access Doctor, Traceability Lite, Config Janitor, Stuck Issue Radar, DoR / DoD Gate, JiraOps Intelligence, RuleWatch and Knowledge Guardian. Clean technical docs layout with section links, scope tables and FAQs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -80,6 +80,9 @@ nav.links a:hover,nav.links a:focus-visible{background:var(--card);outline:2px s
   <a href="#config-janitor">Config Janitor</a>
   <a href="#stuck-issue-radar">Stuck Issue Radar</a>
   <a href="#dor-dod-gate">DoR / DoD Gate</a>
+  <a href="#jiraops-intelligence">JiraOps Intelligence</a>
+  <a href="#rulewatch">RuleWatch</a>
+  <a href="#knowledge-guardian">Knowledge Guardian</a>
   <a href="#privacy">Privacy policy</a>
   <a href="#terms">Terms of service</a>
   <a href="#security">Security</a>
@@ -209,11 +212,75 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
   <details><summary>Values typed on the transition screen are ignored. Why?</summary><p>Jira gives validators the issue as it was saved before the transition. Fill the fields on the issue first; the Ready check panel shows what is needed.</p></details>
 </div></section>
 
+<section id="jiraops-intelligence" class="band doc"><div class="wrap">
+  <h2>JiraOps Intelligence</h2>
+  <p class="lead">A Jira dashboard gadget that shows delivery health at a glance: overdue, blocked, unassigned and ageing work, workload per person, and sprint progress and risk for Scrum boards.</p>
+  <div class="grid">
+    <div class="card"><h3>Set up</h3><ol><li>Open a Jira dashboard and choose <strong>Add gadget → JiraOps Intelligence</strong>.</li><li>In the gadget settings, optionally enter a project key and the number of days after which an issue counts as ageing (default 14).</li><li>Save. The gadget refreshes each time the dashboard loads.</li></ol></div>
+    <div class="card"><h3>What it shows</h3><ul><li><strong>Overview</strong>: open, in progress, done, overdue, blocked, unassigned, high-priority and ageing counts</li><li><strong>Project health</strong>: a 0–100 score and risk level per project</li><li><strong>Workload</strong>: open issues per assignee and who is overloaded</li><li><strong>Sprints</strong>: completion, remaining work, overdue and blocked items and a risk level for the active sprint, plus recent sprint history</li></ul></div>
+    <div class="card"><h3>How the numbers are worked out</h3><p>Headline metrics use the 100 most recently updated issues from the last year that you can see; the overdue count is queried separately. An issue counts as blocked when its status contains "blocked" or "impediment", or it has a "blocked by" link. Kanban boards are not included in sprint figures.</p></div>
+  </div>
+  <h3>Permissions the app asks for</h3>
+  <table class="stack"><thead><tr><th>Scope</th><th>Why</th></tr></thead><tbody>
+    <tr><td>read:jira-work, read:issue-details:jira, read:jql:jira</td><td>Search issues with JQL and read their status, assignee, priority, dates and links</td></tr>
+    <tr><td>read:jira-user</td><td>Show assignee names in the workload view</td></tr>
+    <tr><td>read:project:jira</td><td>List projects for the gadget settings</td></tr>
+    <tr><td>read:sprint:jira-software</td><td>Read Scrum boards, sprints and sprint issues</td></tr>
+  </tbody></table>
+  <h3>FAQ</h3>
+  <details><summary>Will people see issues they normally can't?</summary><p>No. Every request runs with the permissions of the person viewing the dashboard.</p></details>
+  <details><summary>Why does the sprint section say "Not started"?</summary><p>The board has no active sprint yet. Risk is only assessed for an active sprint, and history appears once sprints are closed.</p></details>
+</div></section>
+
+<section id="rulewatch" class="band doc"><div class="wrap">
+  <h2>RuleWatch</h2>
+  <p class="lead">Monitors your Jira Automation rules: register the rules that matter, have each one send a heartbeat when it runs, and get flagged when a rule goes quiet, reports a failure, has no owner or looks like a duplicate.</p>
+  <div class="grid">
+    <div class="card"><h3>Who can use it</h3><p>RuleWatch is a page under <strong>Apps → RuleWatch</strong> and is available to <strong>Jira administrators</strong> and to operators an administrator names in its settings. Other users see a message saying so.</p></div>
+    <div class="card"><h3>Set up a heartbeat</h3><ol><li>Open <strong>Heartbeat setup</strong> and generate the webhook URL and token. The token is shown once; keep it private.</li><li>Register the rule (name, optional Jira rule ID, owner, how many hours without a signal is too long).</li><li>In the automation rule, add a <strong>Send web request</strong> action: POST to the URL with <code>?token=…</code> and a JSON body such as <code>{"ruleId":"123","status":"success"}</code>.</li></ol></div>
+    <div class="card"><h3>What it flags</h3><ul><li><strong>Stale</strong>: no successful signal within the rule's time limit (checked hourly)</li><li><strong>Failure reported</strong>: the latest heartbeat said <code>failure</code></li><li><strong>Owner not assigned</strong> and <strong>monitoring not verified</strong></li><li><strong>Potential duplicates</strong>: rules whose names match after normalising</li><li><strong>Policy violations</strong>: rules that break governance policies an admin sets (owner, heartbeat, review date)</li></ul></div>
+  </div>
+  <h3>Alerts</h3>
+  <p>Optional. An administrator can add a Slack incoming-webhook URL; RuleWatch then posts a message when a rule reports a failure, goes stale, stays stale past the escalation time, or recovers. The webhook URL is stored in Forge app storage and is never shown back in the browser.</p>
+  <h3>Permissions the app asks for</h3>
+  <table class="stack"><thead><tr><th>Scope</th><th>Why</th></tr></thead><tbody>
+    <tr><td>read:audit-log:jira</td><td>Import automation-related entries from Jira's audit log when an admin selects Refresh</td></tr>
+    <tr><td>read:jira-work, read:user:jira</td><td>Check that the person using RuleWatch is a Jira administrator</td></tr>
+    <tr><td>storage:app</td><td>Keep the registered rules, heartbeat status, events, policies, acknowledgements and settings</td></tr>
+    <tr><td>External: hooks.slack.com</td><td>Send alerts to Slack, only if an administrator adds a Slack webhook</td></tr>
+  </tbody></table>
+  <h3>FAQ</h3>
+  <details><summary>Does RuleWatch find all my automation rules automatically?</summary><p>No. Jira does not offer a way for apps to list automation rules, so you register the rules you want to watch.</p></details>
+  <details><summary>Can RuleWatch send alerts by email?</summary><p>Not yet. This version sends alerts to Slack only. The email-webhook setting will accept only addresses on allowed hosts.</p></details>
+  <details><summary>Is the webhook URL safe?</summary><p>The URL is public; the token is what protects it. Only a hash of the token is stored. If the token is ever exposed, generate a new one, which immediately stops the old one working.</p></details>
+</div></section>
+
+<section id="knowledge-guardian" class="band doc"><div class="wrap">
+  <h2>Knowledge Guardian <span style="font-weight:400;font-size:.55em">for Confluence</span></h2>
+  <p class="lead">Keeps Confluence documentation healthy: finds stale pages, pages due for review, exact and near duplicates and pages nothing links to, and gives admins a review workflow to clear them.</p>
+  <div class="grid">
+    <div class="card"><h3>Who can use it</h3><p>Open <strong>Apps → Knowledge Guardian</strong> in Confluence. Because scans cover every page, including restricted ones, the dashboard is available to <strong>Confluence administrators only</strong>.</p></div>
+    <div class="card"><h3>What it finds</h3><ul><li><strong>Stale</strong>: not updated for N days (default 180)</li><li><strong>Review due</strong>: not reviewed for N days (default 90)</li><li><strong>Exact duplicates</strong> and <strong>similar content</strong> (similarity candidates need a human check)</li><li><strong>Unlinked candidates</strong>: pages with no recognised inbound links</li></ul></div>
+    <div class="card"><h3>How scanning works</h3><p>Select <strong>Run scan</strong>, or let the daily scan run. Pages are read in batches of 50 in the background, up to 5,000 current pages per scan. The app never edits, moves or deletes pages.</p></div>
+  </div>
+  <h3>Permissions the app asks for</h3>
+  <table class="stack"><thead><tr><th>Scope</th><th>Why</th></tr></thead><tbody>
+    <tr><td>read:page:confluence</td><td>Read page titles, dates, authors and bodies to detect stale, duplicate and unlinked pages</td></tr>
+    <tr><td>read:space:confluence</td><td>Group results by space</td></tr>
+    <tr><td>read:confluence-user</td><td>Check that the person using the app is a Confluence administrator</td></tr>
+    <tr><td>storage:app</td><td>Keep scan results, owners, review statuses and the activity log</td></tr>
+  </tbody></table>
+  <h3>FAQ</h3>
+  <details><summary>Does it store my page content?</summary><p>No. Page bodies are read in memory to compute fingerprints and links, then discarded. It stores page metadata and fingerprints only.</p></details>
+  <details><summary>Can it miss links?</summary><p>Yes. Some Smart Links, macros and title-only links may not be recognised, so "unlinked" pages are candidates to check, not certainties.</p></details>
+</div></section>
+
+
 <section id="privacy" class="band doc"><div class="wrap">
   <h2>Privacy policy</h2>
-  <p class="lead">Applies to Access Doctor, Traceability Lite, Config Janitor, Stuck Issue Radar and DoR / DoD Gate, published by KK Tools India. Effective 10 December 2026. Transition Doctor has its own <a href="transition-doctor/privacy.html">privacy policy</a>.</p>
+  <p class="lead">Applies to Access Doctor, Traceability Lite, Config Janitor, Stuck Issue Radar, DoR / DoD Gate, JiraOps Intelligence, RuleWatch and Knowledge Guardian, published by KK Tools India. Effective 17 December 2026. Transition Doctor has its own <a href="transition-doctor/privacy.html">privacy policy</a>.</p>
   <h3>Where the apps run</h3>
-  <p>All these apps are built on Atlassian Forge and run on Atlassian's infrastructure. They do not call any server outside Atlassian, and KK Tools India has no copy of your data.</p>
+  <p>All these apps are built on Atlassian Forge and run on Atlassian's infrastructure. Apart from optional RuleWatch Slack alerts (below), they do not call any server outside Atlassian, and KK Tools India has no copy of your data.</p>
   <h3>What data the apps read</h3>
   <ul>
     <li><strong>Access Doctor</strong> reads, at the moment you select Diagnose: the chosen issue's key, summary, status, reporter, assignee and security level; the chosen user's display name, account status, groups and product access; the project's permission scheme, roles and role members.</li>
@@ -221,6 +288,9 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
     <li><strong>Config Janitor</strong> reads configuration only: custom field names, types, contexts, screens and last-used dates; workflows, workflow schemes, statuses, screens and screen schemes.</li>
     <li><strong>Stuck Issue Radar</strong> reads issue keys, summaries, statuses, assignees, flags and update dates in the projects where it is used.</li>
     <li><strong>DoR / DoD Gate</strong> reads the fields, description, parent, links and subtasks of the issue being moved, and the project's statuses and field list.</li>
+    <li><strong>JiraOps Intelligence</strong> reads issue keys, summaries, statuses, assignees, priorities, dates and links, projects, Scrum boards and sprints, using the permissions of the person viewing the dashboard.</li>
+    <li><strong>RuleWatch</strong> reads the heartbeat messages your automation rules send to it, the current user's admin permission, and, when an admin selects Refresh, automation-related entries from Jira's audit log.</li>
+    <li><strong>Knowledge Guardian</strong> reads Confluence page titles, spaces, dates, author account IDs and page bodies (bodies only in memory, to compute fingerprints and links), and the current user's admin permission.</li>
   </ul>
   <h3>What data the apps store</h3>
   <ul>
@@ -229,11 +299,16 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
     <li><strong>Config Janitor</strong> stores its latest report (names and IDs of configuration items such as custom fields, workflows and screens) and its settings in Forge app storage. It stores no personal data.</li>
     <li><strong>Stuck Issue Radar</strong> stores each project's settings and, for the last reminder run, only the time and the counts. It stores no issue content or personal data.</li>
     <li><strong>DoR / DoD Gate</strong> stores each project's rules (status names, field IDs, phrases). It stores no personal data.</li>
+    <li><strong>JiraOps Intelligence</strong> stores nothing. Results are shown on screen and discarded.</li>
+    <li><strong>RuleWatch</strong> stores, in Forge app storage: the rules you register (name, rule ID, project, owner name, criticality, lifecycle and review date), heartbeat status and messages, the last 250 events, governance policies, acknowledged findings with the account ID of who acknowledged them, dependency links, settings (including the Slack webhook URL and administrator/operator account IDs, if set), a hash of the webhook token, and up to 100 imported audit entries, which include the account ID of the person who made each change. Events and audit entries older than the retention period (default 365 days) are deleted automatically.</li>
+    <li><strong>Knowledge Guardian</strong> stores, in Forge app storage: page IDs, titles, spaces, dates, author and owner account IDs, content fingerprints, recognised page links, review statuses and notes, scan results and a log of the last admin actions with the account ID of who made them. Full page bodies are not stored.</li>
   </ul>
+  <h3>Messages sent outside Atlassian</h3>
+  <p>Only RuleWatch sends anything outside Atlassian, and only when a Jira administrator adds a Slack webhook. It then posts alert messages to that Slack channel containing the rule name, project, owner name and alert text. No other app calls any server outside Atlassian.</p>
   <h3>Emails</h3>
   <p>Only Stuck Issue Radar sends emails, and only when a project admin turns reminders on. They are sent by Jira's own notification service to the assignee of an issue and contain the issue key, summary and how long it has been idle. KK Tools India never sees these emails.</p>
   <h3>Personal data, sharing and retention</h3>
-  <p>The apps do not store personal data, do not sell or share data, use no tracking or analytics, and set no cookies. Settings and reports stored by the apps are deleted by Atlassian when the app is uninstalled, according to Forge data retention rules. Atlassian may keep platform logs as described in its own privacy policy.</p>
+  <p>Apart from the Atlassian account IDs and owner names kept by RuleWatch and Knowledge Guardian (listed above), the apps do not store personal data. None of the apps sell or share data, use no tracking or analytics, and set no cookies. Settings and reports stored by the apps are deleted by Atlassian when the app is uninstalled, according to Forge data retention rules. Atlassian may keep platform logs as described in its own privacy policy.</p>
   <h3>Your rights and changes</h3>
   <p>Because KK Tools India holds no personal data, there is nothing for us to export or erase; for data in Jira itself, contact your Jira administrator or Atlassian. If this policy changes, the new version will be published on this page with a new effective date.</p>
 </div></section>
