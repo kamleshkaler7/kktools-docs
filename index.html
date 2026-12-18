@@ -237,7 +237,7 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
   <p class="lead">Monitors your Jira Automation rules: register the rules that matter, have each one send a heartbeat when it runs, and get flagged when a rule goes quiet, reports a failure, has no owner or looks like a duplicate.</p>
   <div class="grid">
     <div class="card"><h3>Who can use it</h3><p>RuleWatch is a page under <strong>Apps → RuleWatch</strong> and is available to <strong>Jira administrators</strong> and to operators an administrator names in its settings. Other users see a message saying so.</p></div>
-    <div class="card"><h3>Set up a heartbeat</h3><ol><li>Open <strong>Heartbeat setup</strong> and generate the webhook URL and token. The token is shown once; keep it private.</li><li>Register the rule (name, optional Jira rule ID, owner, how many hours without a signal is too long).</li><li>In the automation rule, add a <strong>Send web request</strong> action: POST to the URL with <code>?token=…</code> and a JSON body such as <code>{"ruleId":"123","status":"success"}</code>.</li></ol></div>
+    <div class="card"><h3>Set up a heartbeat</h3><ol><li>Open <strong>Heartbeat setup</strong> and generate the webhook URL and token. The token is shown once; keep it private.</li><li>Register the rule (name, optional Jira rule ID, an owner picked from your Jira users, how many hours without a signal is too long).</li><li>In the automation rule, add a <strong>Send web request</strong> action: POST to the URL with <code>?token=…</code> and a JSON body such as <code>{"ruleId":"123","status":"success"}</code>.</li></ol></div>
     <div class="card"><h3>What it flags</h3><ul><li><strong>Stale</strong>: no successful signal within the rule's time limit (checked hourly)</li><li><strong>Failure reported</strong>: the latest heartbeat said <code>failure</code></li><li><strong>Owner not assigned</strong> and <strong>monitoring not verified</strong></li><li><strong>Potential duplicates</strong>: rules whose names match after normalising</li><li><strong>Policy violations</strong>: rules that break governance policies an admin sets (owner, heartbeat, review date)</li></ul></div>
   </div>
   <h3>Alerts</h3>
@@ -246,6 +246,7 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
   <table class="stack"><thead><tr><th>Scope</th><th>Why</th></tr></thead><tbody>
     <tr><td>read:audit-log:jira</td><td>Import automation-related entries from Jira's audit log when an admin selects Refresh</td></tr>
     <tr><td>read:jira-work, read:user:jira</td><td>Check that the person using RuleWatch is a Jira administrator</td></tr>
+    <tr><td>read:jira-user</td><td>Search for users when choosing a rule owner, and show owners' names (names are not stored)</td></tr>
     <tr><td>storage:app</td><td>Keep the registered rules, heartbeat status, events, policies, acknowledgements and settings</td></tr>
     <tr><td>External: hooks.slack.com</td><td>Send alerts to Slack, only if an administrator adds a Slack webhook</td></tr>
   </tbody></table>
@@ -278,7 +279,7 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
 
 <section id="privacy" class="band doc"><div class="wrap">
   <h2>Privacy policy</h2>
-  <p class="lead">Applies to Access Doctor, Traceability Lite, Config Janitor, Stuck Issue Radar, DoR / DoD Gate, JiraOps Intelligence, RuleWatch and Knowledge Guardian, published by KK Tools India. Effective 17 December 2026. Transition Doctor has its own <a href="transition-doctor/privacy.html">privacy policy</a>.</p>
+  <p class="lead">Applies to Access Doctor, Traceability Lite, Config Janitor, Stuck Issue Radar, DoR / DoD Gate, JiraOps Intelligence, RuleWatch and Knowledge Guardian, published by KK Tools India. Effective 18 December 2026. Transition Doctor has its own <a href="transition-doctor/privacy.html">privacy policy</a>.</p>
   <h3>Where the apps run</h3>
   <p>All these apps are built on Atlassian Forge and run on Atlassian's infrastructure. Apart from optional RuleWatch Slack alerts (below), they do not call any server outside Atlassian, and KK Tools India has no copy of your data.</p>
   <h3>What data the apps read</h3>
@@ -300,7 +301,7 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
     <li><strong>Stuck Issue Radar</strong> stores each project's settings and, for the last reminder run, only the time and the counts. It stores no issue content or personal data.</li>
     <li><strong>DoR / DoD Gate</strong> stores each project's rules (status names, field IDs, phrases). It stores no personal data.</li>
     <li><strong>JiraOps Intelligence</strong> stores nothing. Results are shown on screen and discarded.</li>
-    <li><strong>RuleWatch</strong> stores, in Forge app storage: the rules you register (name, rule ID, project, owner name, criticality, lifecycle and review date), heartbeat status and messages, the last 250 events, governance policies, acknowledged findings with the account ID of who acknowledged them, dependency links, settings (including the Slack webhook URL and administrator/operator account IDs, if set), a hash of the webhook token, and up to 100 imported audit entries, which include the account ID of the person who made each change. Events and audit entries older than the retention period (default 365 days) are deleted automatically.</li>
+    <li><strong>RuleWatch</strong> stores, in Forge app storage: the rules you register (name, rule ID, project, the owner's Atlassian account ID, criticality, lifecycle and review date), heartbeat status and messages, the last 250 events, governance policies, acknowledged findings with the account ID of who acknowledged them, dependency links, settings (including the Slack webhook URL and administrator/operator account IDs, if set), a hash of the webhook token, and up to 100 imported audit entries (summary, category, date, the rule's name and the account ID of the person who made each change; no usernames or descriptions). Owner names are looked up from Jira when the page is shown and are never stored. Events and audit entries older than the retention period (default 365 days) are deleted automatically.</li>
     <li><strong>Knowledge Guardian</strong> stores, in Forge app storage: page IDs, titles, spaces, dates, author and owner account IDs, content fingerprints, recognised page links, review statuses and notes, scan results and a log of the last admin actions with the account ID of who made them. Full page bodies are not stored.</li>
   </ul>
   <h3>Messages sent outside Atlassian</h3>
@@ -308,7 +309,7 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
   <h3>Emails</h3>
   <p>Only Stuck Issue Radar sends emails, and only when a project admin turns reminders on. They are sent by Jira's own notification service to the assignee of an issue and contain the issue key, summary and how long it has been idle. KK Tools India never sees these emails.</p>
   <h3>Personal data, sharing and retention</h3>
-  <p>Apart from the Atlassian account IDs and owner names kept by RuleWatch and Knowledge Guardian (listed above), the apps do not store personal data. None of the apps sell or share data, use no tracking or analytics, and set no cookies. Settings and reports stored by the apps are deleted by Atlassian when the app is uninstalled, according to Forge data retention rules. Atlassian may keep platform logs as described in its own privacy policy.</p>
+  <p>Apart from the Atlassian account IDs kept by RuleWatch and Knowledge Guardian (listed above), the apps do not store personal data. People's names are looked up from Atlassian each time a page is shown and are not stored. None of the apps sell or share data, use no tracking or analytics, and set no cookies. Settings and reports stored by the apps are deleted by Atlassian when the app is uninstalled, according to Forge data retention rules. Atlassian may keep platform logs as described in its own privacy policy.</p>
   <h3>Your rights and changes</h3>
   <p>Because KK Tools India holds no personal data, there is nothing for us to export or erase; for data in Jira itself, contact your Jira administrator or Atlassian. If this policy changes, the new version will be published on this page with a new effective date.</p>
 </div></section>
