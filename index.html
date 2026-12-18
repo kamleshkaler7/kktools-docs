@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KK Tools India – App Docs</title>
-<meta name="claude:search" content="Documentation, privacy policy, terms, security and support page for the Jira and Confluence Cloud apps by KK Tools India, including Transition Doctor, Access Doctor, Traceability Lite, Config Janitor, Stuck Issue Radar, DoR / DoD Gate, JiraOps Intelligence, RuleWatch and Knowledge Guardian. Clean technical docs layout with section links, scope tables and FAQs.">
+<meta name="claude:search" content="Documentation, privacy policy, terms, security and support page for the Jira and Confluence Cloud apps by KK Tools India, including Transition Doctor, Access Doctor, Traceability Lite, Config Janitor, Stuck Issue Radar, DoR / DoD Gate, Delivery Pulse, RuleWatch and Knowledge Guardian. Clean technical docs layout with section links, scope tables and FAQs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -80,7 +80,7 @@ nav.links a:hover,nav.links a:focus-visible{background:var(--card);outline:2px s
   <a href="#config-janitor">Config Janitor</a>
   <a href="#stuck-issue-radar">Stuck Issue Radar</a>
   <a href="#dor-dod-gate">DoR / DoD Gate</a>
-  <a href="#jiraops-intelligence">JiraOps Intelligence</a>
+  <a href="#jiraops-intelligence">Delivery Pulse</a>
   <a href="#rulewatch">RuleWatch</a>
   <a href="#knowledge-guardian">Knowledge Guardian</a>
   <a href="#privacy">Privacy policy</a>
@@ -213,10 +213,10 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
 </div></section>
 
 <section id="jiraops-intelligence" class="band doc"><div class="wrap">
-  <h2>JiraOps Intelligence</h2>
+  <h2>Delivery Pulse for Jira</h2>
   <p class="lead">A Jira dashboard gadget that shows delivery health at a glance: overdue, blocked, unassigned and ageing work, workload per person, and sprint progress and risk for Scrum boards.</p>
   <div class="grid">
-    <div class="card"><h3>Set up</h3><ol><li>Open a Jira dashboard and choose <strong>Add gadget → JiraOps Intelligence</strong>.</li><li>In the gadget settings, optionally enter a project key and the number of days after which an issue counts as ageing (default 14).</li><li>Save. The gadget refreshes each time the dashboard loads.</li></ol></div>
+    <div class="card"><h3>Set up</h3><ol><li>Open a Jira dashboard and choose <strong>Add gadget → Delivery Pulse</strong>.</li><li>In the gadget settings, optionally enter a project key and the number of days after which an issue counts as ageing (default 14).</li><li>Save. The gadget refreshes each time the dashboard loads.</li></ol></div>
     <div class="card"><h3>What it shows</h3><ul><li><strong>Overview</strong>: open, in progress, done, overdue, blocked, unassigned, high-priority and ageing counts</li><li><strong>Project health</strong>: a 0–100 score and risk level per project</li><li><strong>Workload</strong>: open issues per assignee and who is overloaded</li><li><strong>Sprints</strong>: completion, remaining work, overdue and blocked items and a risk level for the active sprint, plus recent sprint history</li></ul></div>
     <div class="card"><h3>How the numbers are worked out</h3><p>Headline metrics use the 100 most recently updated issues from the last year that you can see; the overdue count is queried separately. An issue counts as blocked when its status contains "blocked" or "impediment", or it has a "blocked by" link. Kanban boards are not included in sprint figures.</p></div>
   </div>
@@ -279,7 +279,7 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
 
 <section id="privacy" class="band doc"><div class="wrap">
   <h2>Privacy policy</h2>
-  <p class="lead">Applies to Access Doctor, Traceability Lite, Config Janitor, Stuck Issue Radar, DoR / DoD Gate, JiraOps Intelligence, RuleWatch and Knowledge Guardian, published by KK Tools India. Effective 18 December 2026. Transition Doctor has its own <a href="transition-doctor/privacy.html">privacy policy</a>.</p>
+  <p class="lead">Applies to Access Doctor, Traceability Lite, Config Janitor, Stuck Issue Radar, DoR / DoD Gate, Delivery Pulse, RuleWatch and Knowledge Guardian, published by KK Tools India. Effective 18 December 2026. Transition Doctor has its own <a href="transition-doctor/privacy.html">privacy policy</a>.</p>
   <h3>Where the apps run</h3>
   <p>All these apps are built on Atlassian Forge and run on Atlassian's infrastructure. Apart from optional RuleWatch Slack alerts (below), they do not call any server outside Atlassian, and KK Tools India has no copy of your data.</p>
   <h3>What data the apps read</h3>
@@ -289,7 +289,7 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
     <li><strong>Config Janitor</strong> reads configuration only: custom field names, types, contexts, screens and last-used dates; workflows, workflow schemes, statuses, screens and screen schemes.</li>
     <li><strong>Stuck Issue Radar</strong> reads issue keys, summaries, statuses, assignees, flags and update dates in the projects where it is used.</li>
     <li><strong>DoR / DoD Gate</strong> reads the fields, description, parent, links and subtasks of the issue being moved, and the project's statuses and field list.</li>
-    <li><strong>JiraOps Intelligence</strong> reads issue keys, summaries, statuses, assignees, priorities, dates and links, projects, Scrum boards and sprints, using the permissions of the person viewing the dashboard.</li>
+    <li><strong>Delivery Pulse</strong> reads issue keys, summaries, statuses, assignees, priorities, dates and links, projects, Scrum boards and sprints, using the permissions of the person viewing the dashboard.</li>
     <li><strong>RuleWatch</strong> reads the heartbeat messages your automation rules send to it, the current user's admin permission, and, when an admin selects Refresh, automation-related entries from Jira's audit log.</li>
     <li><strong>Knowledge Guardian</strong> reads Confluence page titles, spaces, dates, author account IDs and page bodies (bodies only in memory, to compute fingerprints and links), and the current user's admin permission.</li>
   </ul>
@@ -300,7 +300,7 @@ summary{cursor:pointer;font-weight:500;min-height:28px}
     <li><strong>Config Janitor</strong> stores its latest report (names and IDs of configuration items such as custom fields, workflows and screens) and its settings in Forge app storage. It stores no personal data.</li>
     <li><strong>Stuck Issue Radar</strong> stores each project's settings and, for the last reminder run, only the time and the counts. It stores no issue content or personal data.</li>
     <li><strong>DoR / DoD Gate</strong> stores each project's rules (status names, field IDs, phrases). It stores no personal data.</li>
-    <li><strong>JiraOps Intelligence</strong> stores nothing. Results are shown on screen and discarded.</li>
+    <li><strong>Delivery Pulse</strong> stores nothing. Results are shown on screen and discarded.</li>
     <li><strong>RuleWatch</strong> stores, in Forge app storage: the rules you register (name, rule ID, project, the owner's Atlassian account ID, criticality, lifecycle and review date), heartbeat status and messages, the last 250 events, governance policies, acknowledged findings with the account ID of who acknowledged them, dependency links, settings (including the Slack webhook URL and administrator/operator account IDs, if set), a hash of the webhook token, and up to 100 imported audit entries (summary, category, date, the rule's name and the account ID of the person who made each change; no usernames or descriptions). Owner names are looked up from Jira when the page is shown and are never stored. Events and audit entries older than the retention period (default 365 days) are deleted automatically.</li>
     <li><strong>Knowledge Guardian</strong> stores, in Forge app storage: page IDs, titles, spaces, dates, author and owner account IDs, content fingerprints, recognised page links, review statuses and notes, scan results and a log of the last admin actions with the account ID of who made them. Full page bodies are not stored.</li>
   </ul>
